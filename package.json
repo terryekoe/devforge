@@ -1,0 +1,20 @@
+{
+  "name": "devforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DevForge IDE starter repository: offline learning layer, curriculum, and reference content.",
+  "scripts": {
+    "validate": "node scripts/validate-content.mjs",
+    "validate:detectors": "node scripts/validate-detectors.mjs",
+    "compile": "npm --workspace extensions/devforge-core run compile",
+    "test": "npm run compile && node --test tests/*.test.mjs",
+    "verify": "npm run validate && npm test && npm run validate:detectors && npm run package:extension",
+    "package:extension": "npm --workspace extensions/devforge-core run package"
+  },
+  "workspaces": [
+    "extensions/devforge-core"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

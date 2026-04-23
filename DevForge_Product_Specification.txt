@@ -1,0 +1,263 @@
+
+
+
+DevForge IDE
+Complete Product Specification
+A VS Code fork that teaches you to code — offline, free, forever
+
+
+
+
+Version 1.0  ·  April 2026
+Table of Contents
+
+1. Vision & Purpose
+DevForge is an open-source code editor — forked from VSCodium — that teaches programming from absolute beginner to professional software engineer entirely within the editor itself. No internet connection required. No paid courses. No textbooks. No LeetCode-style drills disconnected from real work.
+
+The central idea is simple: the best way to learn to code is to write real code, and the best time to learn a concept is the moment you encounter it. DevForge puts the explanation right next to the code, triggered by what you are actually typing.
+
+
+
+1.1 The Problem Being Solved
+Learning to code today requires stitching together many expensive, disconnected resources:
+Online courses that teach isolated syntax, not real engineering
+Textbooks that explain concepts but cannot run or test your code
+LeetCode challenges that train interview tricks, not real problem solving
+YouTube tutorials that go stale and require a stable internet connection
+Bootcamps that cost thousands of dollars and still leave gaps
+
+People in low-income countries, rural areas, and under-resourced schools are locked out entirely. DevForge solves this by bundling the entire learning journey inside a professional-grade editor that works anywhere, on any machine, with no connection.
+
+1.2 Who This Is For
+
+
+2. Core Principles
+Every product decision must be tested against these five principles. If a feature violates any of them, it does not ship.
+
+Principle 1 — Always offline
+The editor, all learning content, all language servers, all documentation, and all curriculum must work with zero internet connection. No feature may require a network call. This is non-negotiable and is the single biggest differentiator from every competing product.
+
+Principle 2 — Learn by doing, not by watching
+Every concept is taught in the context of real code the user is writing. There are no passive video lectures, no read-only exercises, no abstract theory pages. Every explanation is triggered by an action the user just took in the editor.
+
+Principle 3 — Structured but not rigid
+There is a clear learning path from beginner to senior engineer, but users are never locked out of any part of the editor. The path is a guide, not a gate. A user can skip ahead, explore freely, or return to basics at any time.
+
+Principle 4 — Free forever, open source
+DevForge is free to use and free to contribute to. The code is public on GitHub. The curriculum is community-maintained. There are no subscriptions, no premium tiers, no paywalls of any kind. The project is funded by optional sponsorship and grants, not by selling access.
+
+Principle 5 — Respects the user's intelligence
+DevForge does not baby-talk. It explains concepts clearly and completely, using real terminology from day one. A beginner is treated as an intelligent adult who simply has not been shown this material yet. The tone is that of a knowledgeable peer, not a condescending tutorial.
+
+3. What We Are Building — The Four Systems
+DevForge is made up of four distinct systems that work together. Understanding each one separately, then understanding how they connect, is essential before any code is written.
+
+3.1 System One — The Fork (The Editor Itself)
+This is the foundation. DevForge is a fork of VSCodium, which is itself the open-source build of Visual Studio Code with all of Microsoft's proprietary telemetry, marketplace restrictions, and branding removed.
+
+
+
+3.1.1 What the fork changes
+The fork is not a cosmetic reskin. The following changes are made at the core level:
+All VS Code and VSCodium logos, names, and splash screens are replaced with DevForge branding: Branding
+The default welcome tab is replaced with a custom onboarding panel that detects whether the user is a beginner or returning user and routes them accordingly: Welcome screen
+A new 'Learning Path' icon is added to the left sidebar — this opens the curriculum panel: Activity bar
+A persistent progress indicator at the bottom shows the user's current level and next milestone: Status bar
+All telemetry and crash reporting is removed. No data ever leaves the machine: Telemetry
+The default extension marketplace is replaced with a curated offline extension pack bundled with the installer: Extension source
+Sane defaults for beginners are pre-configured: font size, line numbers, word wrap, bracket coloring, auto-save: Default settings
+
+3.1.2 What the fork does NOT change
+The core editing engine, the language server protocol implementation, the file explorer, the terminal, the Git integration, debugging tools, and the extension API are left entirely intact. DevForge is a real professional editor. It is not a toy.
+
+3.2 System Two — The Concept Engine (The Teaching Layer)
+This is the heart of DevForge and what makes it unlike anything else that exists. The concept engine watches what the user types in real time and surfaces contextual explanations the moment a new concept appears in the code.
+
+3.2.1 How it works
+The concept engine is implemented as a bundled VS Code extension that ships with the fork. It runs entirely locally with no external calls. The process works as follows:
+
+Step 1 — Detection. The extension uses the VS Code language server and document change events to monitor what the user writes. It maintains a registry of programming constructs — loops, functions, classes, conditionals, recursion, data structures, async patterns, and more — and detects when one of these constructs appears for the first or second time in the user's code.
+
+Step 2 — Identification. When a new construct is detected, the engine checks the user's concept log — a local JSON file that tracks which concepts have already been explained — to determine if this is the first encounter or a repeat. First encounters trigger a full explanation. Repeats trigger a short reminder that links back to the full explanation.
+
+Step 3 — Display. The explanation is displayed in a non-blocking panel that slides in from the right side of the editor. It does not interrupt what the user is writing. The panel contains a plain-English explanation of what the construct does, why it exists, a visual diagram where relevant, one or two short exercises the user can try right now, and a link to the concept's full entry in the built-in reference.
+
+Step 4 — Acknowledgement. The user closes the panel when ready. The concept is marked as encountered in their local log. Their progress sidebar updates. If this concept was a milestone on the learning path, that milestone is marked complete.
+
+3.2.2 The concept registry
+The concept registry is a structured JSON file bundled with the editor. It maps code patterns to concept entries. Each entry contains:
+A unique concept ID and canonical name
+The programming languages it applies to
+A detection pattern (AST node type or regex fallback)
+The full plain-English explanation text
+Zero to three short inline exercises
+Links to related concepts and where it sits on the learning path
+Which level it belongs to: beginner, intermediate, advanced, or engineering
+
+The registry starts with approximately 120 core concepts across Python and JavaScript — the two languages supported in version 1. Community contributors can add new concepts, new languages, and new exercises by submitting pull requests to the registry file on GitHub.
+
+3.2.3 What it explains — concept categories
+
+
+3.3 System Three — The Learning Path
+The learning path is the structured curriculum that guides a user from their first 'hello world' to understanding how real software systems are built. It is not a series of lectures. It is a map of real projects with concepts embedded along the way.
+
+3.3.1 The four levels
+
+
+
+
+
+
+
+
+
+3.3.2 Project-based progression
+Each level contains three to five anchor projects. A project is a real, working piece of software — not a toy fill-in-the-blank exercise. The user builds each project from scratch inside DevForge. As they write code, the concept engine fires automatically. There are no grades, no deadlines, and no failure states. The only measure of progress is code written and concepts encountered.
+
+3.3.3 The progress sidebar
+A panel in the left sidebar shows the user's current level, the concepts they have encountered, the concepts ahead, the projects completed, and an estimated time to their next milestone based on their recent activity. This panel is purely informational — it never nags, never sends notifications, and never shows streaks or gamification elements. Progress is private and stored only on the user's machine.
+
+3.4 System Four — The Built-in Reference
+DevForge ships with a complete offline programming reference library. This is not a copy of MDN or a scraped documentation dump. It is a purpose-written reference that assumes the reader is using DevForge and links back to the concept engine and learning path.
+
+3.4.1 What the reference contains
+A searchable index of every concept in the registry with full explanations
+Language references for Python and JavaScript (v1), expanding with community contributions
+A glossary of software engineering terms, from 'abstraction' to 'zero-downtime deployment'
+A 'How does X work' section for foundational computing concepts: how the internet works, what a CPU does, how memory is managed, what an operating system is
+A systems design primer: databases, caching, load balancers, message queues, API design
+A career guide: what different engineering roles do, how to read job descriptions, what a code review looks like, how teams work
+
+3.4.2 How it is accessed
+The reference is accessible three ways: via a dedicated panel in the sidebar, via a keyboard shortcut from any concept panel, and via the command palette. It renders as a simple, clean document viewer inside the editor. All content is markdown files stored in the DevForge repository — anyone can improve them with a pull request.
+
+4. Technical Architecture
+This section describes how DevForge is built at the code level. As a complete beginner, you will not understand all of this immediately — and that is fine. Return to this section as your skills grow. It is written here so the architecture is clear before any decisions are made that would be hard to undo later.
+
+4.1 The Technology Stack
+
+
+4.2 Repository Structure
+The DevForge codebase lives in a single GitHub repository with the following top-level structure:
+
+devforge/ — root of the repository
+src/ — modified VS Code source files (TypeScript). Keep changes minimal and well-documented
+extensions/devforge-core/ — the concept engine, learning path, and progress tracker as a bundled extension
+extensions/devforge-core/src/ — TypeScript source for the extension
+extensions/devforge-core/registry/ — concept-registry.json and all concept content
+extensions/devforge-core/curriculum/ — learning path definition files in JSON
+content/reference/ — the built-in reference library as Markdown files
+content/reference/concepts/ — one .md file per concept
+content/reference/glossary/ — glossary entries
+content/reference/systems/ — systems design primer
+content/reference/career/ — career guide
+build/ — build scripts, packaging configuration, installer configuration
+docs/ — contributor documentation, this spec, architecture decisions
+
+4.3 How the Concept Engine Is Implemented
+The concept engine is a VS Code extension — a plugin — that runs inside the editor. Extensions in VS Code are TypeScript programs that subscribe to editor events and call VS Code APIs. The concept engine subscribes to the following events:
+onDidChangeTextDocument — fires every time the user types. Used to detect new constructs as they appear
+onDidOpenTextDocument — fires when a file is opened. Used to scan existing code and pre-populate the concept log
+onDidChangeActiveTextEditor — fires when the user switches files. Used to update the status bar
+
+When a new construct is detected, the engine does the following in sequence: it queries the concept registry to find the matching entry, checks the local progress log to see if the concept is new, and if it is new, creates a VS Code WebviewPanel on the right side of the editor containing the concept explanation rendered from Markdown. The panel is non-modal — the user can keep typing. When they close it, the engine writes the concept ID to the progress log.
+
+4.4 Offline Completeness
+Making DevForge fully offline requires bundling everything that would normally be fetched from the internet at install time. This includes:
+The Pyright language server binary for Python IntelliSense and error detection
+The TypeScript language server for JavaScript IntelliSense
+The complete concept registry and curriculum JSON files
+The complete reference library Markdown files
+A curated set of starter extensions: a theme, a file icon pack, bracket colorization
+Git binaries for all target platforms (Windows, macOS, Linux)
+
+The installer for each platform is a single self-contained binary. No internet connection is required at any point after the installer is downloaded. The installer itself is the only thing that requires a network connection, and only to download it in the first place.
+
+5. Build Plan — Phase by Phase
+DevForge is built in three phases. Each phase produces a working, usable product. You do not need to complete Phase 3 before DevForge is useful — Phase 1 alone is already something real.
+
+Phase 1 — The Fork (Months 1 to 6)
+Goal: A working, branded, offline VS Code fork that a beginner can install and use as their primary editor.
+
+Fork the VSCodium repository on GitHub
+Set up the build environment: Node.js, Python, Git, the VS Code build dependencies
+Replace all branding: name, icons, splash screen, window title
+Remove remaining telemetry hooks
+Replace the welcome tab with a simple DevForge welcome screen
+Bundle the Pyright and TypeScript language servers into the installer
+Build and test installable binaries for Windows, macOS, and Linux
+Publish the repository publicly on GitHub with a README and contributing guide
+
+
+
+Phase 2 — The Learning Layer (Months 6 to 18)
+Goal: The concept engine and learning path are live. A beginner can go from zero to Level 2 entirely inside DevForge.
+
+Build the concept engine extension skeleton: event listeners, registry loader, progress log reader/writer
+Write the first 40 concept entries in the registry covering Level 1: variables, loops, functions, conditionals, data types
+Implement the concept panel WebviewPanel with Markdown rendering
+Build the progress sidebar panel showing current level and encountered concepts
+Write the Level 1 and Level 2 curriculum definition files (projects and milestones)
+Write the corresponding reference library entries for all Level 1 and 2 concepts
+Test with real beginner users — find gaps in explanations, timing issues, panel UX problems
+Iterate based on feedback. Fix. Repeat.
+
+Phase 3 — The Full Product (Months 18 to 36)
+Goal: All four levels are complete. The community is contributing. DevForge is used in schools and coding communities worldwide.
+
+Expand the concept registry to 120+ entries covering Levels 3 and 4
+Write the Level 3 and Level 4 curriculum definition files
+Write the full reference library: systems design primer, career guide, full glossary
+Add support for additional languages: C, Rust, or Java based on community demand
+Build the contributor tooling: a local preview tool for concept authors so they can test how their entries look in the editor before submitting
+Pursue partnerships with schools and NGOs in low-bandwidth regions to distribute DevForge
+Explore grant funding from open-source foundations to sustain development
+
+6. What You Need to Learn to Build This
+You described yourself as a complete beginner. This section is honest about the skills required and the order in which to learn them. The encouraging truth is that you can learn most of these skills by using DevForge while building it — you are the first user of the product you are creating.
+
+6.1 Skills Required and in What Order
+
+
+6.2 How Long This Realistically Takes
+Building DevForge to Phase 1 completion will take between 6 and 18 months depending on how much time you put in each week and how quickly the new skills come. This is not discouraging — it is accurate. The size of the project is also the size of the learning opportunity. Every problem you solve building DevForge is a concept that DevForge will one day explain to someone else.
+
+
+
+7. What Makes DevForge Different from Everything Else
+
+
+8. Your First Steps — Starting Tomorrow
+Everything in this document is decided. The product is defined. Now it is a matter of execution. Here is exactly what to do next, in order.
+
+Install Git on your computer. Download from git-scm.com.
+Create a free GitHub account at github.com if you do not already have one.
+Install Node.js (version 20 LTS) from nodejs.org. This also installs npm.
+Fork the VSCodium repository on GitHub: go to github.com/VSCodium/vscodium and click Fork.
+Clone your fork to your machine: open a terminal and run 'git clone https://github.com/YOUR_USERNAME/vscodium.git'
+Read the VSCodium README and build instructions. Try to build the editor on your machine. It will take a while. It will probably fail the first time. That is normal and expected.
+Create a new file in the repository root called DEVFORGE.md. Write one paragraph describing what DevForge is in your own words. Commit it. Push it. This is your first commit.
+Open an issue on your fork titled 'Phase 1 kickoff' and paste the Phase 1 task list from Section 5 of this document. This becomes your public todo list.
+
+
+
+9. Community and Governance
+DevForge is built in public from day one. The source code, the curriculum, the concept registry, and this specification document are all public. Anyone can use it, fork it, contribute to it, and improve it.
+
+9.1 How Contributions Work
+Code contributions: pull requests to the main repository, reviewed by maintainers
+Concept contributions: new entries added to concept-registry.json via pull request, with a local preview tool to test before submitting
+Curriculum contributions: new projects or level definitions added via pull request
+Reference contributions: new or improved Markdown files in the content/reference directory
+Translation contributions: translated concept explanations and reference entries for non-English speakers
+
+9.2 Sustainability
+DevForge has no subscription revenue. It is sustained by the following:
+GitHub Sponsors: individuals and companies can sponsor the project monthly
+Open-source grants: organizations like the Mozilla Foundation, the Python Software Foundation, and NLNet fund projects like this
+Institutional partnerships: schools and NGOs that distribute DevForge can contribute translation work, testing, and curriculum development in exchange for support
+
+
+DevForge — the editor that teaches
+Open source · Offline first · Free forever

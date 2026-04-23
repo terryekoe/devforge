@@ -1,0 +1,144 @@
+{
+  "name": "devforge-core",
+  "displayName": "DevForge Core",
+  "description": "Offline concept engine, learning path, and progress tracker for DevForge.",
+  "version": "0.1.0",
+  "publisher": "devforge",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devforge-ide/devforge.git",
+    "directory": "extensions/devforge-core"
+  },
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "files": [
+    "out/**",
+    "registry/**",
+    "curriculum/**",
+    "resources/**",
+    "README.md",
+    "LICENSE"
+  ],
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devforge.showLearningPath",
+        "title": "DevForge: Show Learning Path"
+      },
+      {
+        "command": "devforge.openReference",
+        "title": "DevForge: Open Reference"
+      },
+      {
+        "command": "devforge.searchReference",
+        "title": "DevForge: Search Reference"
+      },
+      {
+        "command": "devforge.previewConceptPanel",
+        "title": "DevForge: Preview Concept Panel"
+      },
+      {
+        "command": "devforge.resetProgress",
+        "title": "DevForge: Reset Local Progress"
+      },
+      {
+        "command": "devforge.markProjectComplete",
+        "title": "DevForge: Mark Project Complete"
+      },
+      {
+        "command": "devforge.markProjectIncomplete",
+        "title": "DevForge: Mark Project Incomplete"
+      },
+      {
+        "command": "devforge.openProjectDetail",
+        "title": "DevForge: Open Project Details",
+        "icon": "$(book)"
+      }
+    ],
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "devforge.openProjectDetail",
+          "when": "view == devforge.learningPath && (viewItem == project || viewItem == projectComplete)",
+          "group": "inline"
+        },
+        {
+          "command": "devforge.openProjectDetail",
+          "when": "view == devforge.learningPath && (viewItem == project || viewItem == projectComplete)",
+          "group": "devforge@1"
+        },
+        {
+          "command": "devforge.markProjectComplete",
+          "when": "view == devforge.learningPath && viewItem == project",
+          "group": "devforge@2"
+        },
+        {
+          "command": "devforge.markProjectIncomplete",
+          "when": "view == devforge.learningPath && viewItem == projectComplete",
+          "group": "devforge@2"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devforge",
+          "title": "DevForge",
+          "icon": "resources/devforge.svg"
+        }
+      ]
+    },
+    "views": {
+      "devforge": [
+        {
+          "id": "devforge.learningPath",
+          "name": "Learning Path"
+        },
+        {
+          "id": "devforge.reference",
+          "name": "Reference"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DevForge",
+      "properties": {
+        "devforge.enableConceptPanels": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show concept explanation panels when new code constructs are detected."
+        },
+        "devforge.detectionDebounceMs": {
+          "type": "number",
+          "default": 450,
+          "minimum": 100,
+          "maximum": 2000,
+          "description": "Milliseconds to wait after text edits before DevForge scans for concepts. Open and editor-switch scans still run immediately."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "typescript": "^5.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.92.0",
+    "@vscode/vsce": "^3.2.0"
+  }
+}

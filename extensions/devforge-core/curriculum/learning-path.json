@@ -1,0 +1,110 @@
+[
+  {
+    "id": "level-1",
+    "title": "Level 1: Programming Foundations",
+    "description": "Write small programs with data, decisions, repetition, and functions.",
+    "projects": [
+      {
+        "id": "hello-tools",
+        "title": "Command-Line Tools",
+        "description": "Build small programs that ask for input and print useful output.",
+        "milestones": [
+          {
+            "id": "values-and-text",
+            "title": "Values and Text",
+            "concepts": ["variables", "strings", "string-formatting", "data-types", "null-values", "expressions", "comments", "print-output"]
+          },
+          {
+            "id": "decisions-and-repetition",
+            "title": "Decisions and Repetition",
+            "concepts": ["booleans", "comparison-operators", "logical-operators", "conditionals", "loops"]
+          }
+        ]
+      },
+      {
+        "id": "personal-task-list",
+        "title": "Personal Task List",
+        "description": "Store, update, and display structured data.",
+        "milestones": [
+          {
+            "id": "collections",
+            "title": "Collections",
+            "concepts": ["arrays-and-lists", "objects-and-dictionaries"]
+          },
+          {
+            "id": "reusable-actions",
+            "title": "Reusable Actions",
+            "concepts": ["functions", "parameters", "return-values", "scope", "imports", "modules", "input", "terminal"]
+          }
+        ]
+      },
+      {
+        "id": "io-sandbox",
+        "title": "I/O and Formatting Lab",
+        "description": "Practice prompts, argv, environment defaults, and readable output in one focused CLI.",
+        "milestones": [
+          {
+            "id": "strings-shell-and-env",
+            "title": "Strings, the Shell, and Environment",
+            "concepts": ["string-formatting", "input", "terminal", "print-output", "environment-variables"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "level-2",
+    "title": "Level 2: Building Programs",
+    "description": "Organize code, handle failures, and work with operations that take time.",
+    "projects": [
+      {
+        "id": "file-organizer",
+        "title": "File Organizer",
+        "description": "Build a program that reads files and moves them by rule.",
+        "milestones": [
+          {
+            "id": "program-structure",
+            "title": "Program Structure",
+            "concepts": ["classes", "error-handling", "files", "packages", "environment-variables"]
+          }
+        ]
+      },
+      {
+        "id": "local-api-client",
+        "title": "Local API Client",
+        "description": "Call a local service and handle delayed responses.",
+        "milestones": [
+          {
+            "id": "waiting-and-verifying",
+            "title": "Waiting and Verifying",
+            "concepts": ["async-await", "tests", "debugging"]
+          }
+        ]
+      },
+      {
+        "id": "log-parser",
+        "title": "Log Parser",
+        "description": "Extract structured information from unstructured text.",
+        "milestones": [
+          {
+            "id": "patterns-and-text",
+            "title": "Patterns and Text",
+            "concepts": ["regular-expressions"]
+          }
+        ]
+      },
+      {
+        "id": "notes-db",
+        "title": "Persistent Notes",
+        "description": "Store, query, and update data that survives a restart.",
+        "milestones": [
+          {
+            "id": "storing-data-that-lasts",
+            "title": "Storing Data That Lasts",
+            "concepts": ["databases"]
+          }
+        ]
+      }
+    ]
+  }
+]

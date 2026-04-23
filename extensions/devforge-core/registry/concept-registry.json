@@ -1,0 +1,497 @@
+[
+  {
+    "id": "variables",
+    "name": "Variables",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s*(let|const|var)\\s+[A-Za-z_$][\\w$]*\\s*=|(^|\\n)\\s*[A-Za-z_]\\w*\\s*=", "flags": "m" },
+    "summary": "A variable gives a name to a value so the program can use that value again.",
+    "explanation": "Variables are one of the first forms of abstraction in programming. Instead of repeating a value directly, you give it a clear name and let the program refer to that name.\n\nA good variable name tells the next reader what the value means, not only what type of value it is.",
+    "exercises": [
+      "Rename one variable so it describes its purpose more clearly.",
+      "Create a second variable whose value depends on the first one."
+    ],
+    "related": ["strings", "functions"],
+    "reference": "content/reference/concepts/variables.md"
+  },
+  {
+    "id": "strings",
+    "name": "Strings",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(['\\\"]).+?\\1", "flags": "m" },
+    "summary": "A string is text stored as data.",
+    "explanation": "Programs use strings for names, messages, file paths, web responses, commands, and many other pieces of text.\n\nA string is data, which means the program can store it, compare it, transform it, print it, or send it somewhere.",
+    "exercises": [
+      "Store a message in a variable, then print or log it.",
+      "Combine two short strings into one longer string."
+    ],
+    "related": ["variables", "objects-and-dictionaries"],
+    "reference": "content/reference/concepts/strings.md"
+  },
+  {
+    "id": "conditionals",
+    "name": "Conditionals",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s*if\\s+.*:|(^|\\n)\\s*if\\s*\\(.+\\)\\s*\\{?", "flags": "m" },
+    "summary": "A conditional lets a program choose between paths.",
+    "explanation": "A conditional checks whether something is true and runs code based on the result. This is how programs respond to different inputs, states, and errors.\n\nThe important skill is to name the condition clearly in your mind: what exactly must be true for this branch to run?",
+    "exercises": [
+      "Add an else branch that handles the opposite case.",
+      "Change the condition and observe which branch runs."
+    ],
+    "related": ["variables", "loops"],
+    "reference": "content/reference/concepts/conditionals.md"
+  },
+  {
+    "id": "loops",
+    "name": "Loops",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s*(for|while)\\s+.*:|(^|\\n)\\s*(for|while)\\s*\\(.+\\)", "flags": "m" },
+    "summary": "A loop repeats work while the data or condition changes.",
+    "explanation": "Loops are used when the same operation must happen more than once: processing every item in a list, retrying until a condition changes, or building output step by step.\n\nA loop should make progress each time it runs. If nothing changes, the loop may run forever.",
+    "exercises": [
+      "Print or log the current loop value on each pass.",
+      "Add a condition that stops the loop earlier."
+    ],
+    "related": ["arrays-and-lists", "conditionals"],
+    "reference": "content/reference/concepts/loops.md"
+  },
+  {
+    "id": "functions",
+    "name": "Functions",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s*def\\s+[A-Za-z_]\\w*\\s*\\(|(^|\\n)\\s*function\\s+[A-Za-z_$][\\w$]*\\s*\\(|=>", "flags": "m" },
+    "summary": "A function packages a task behind a name.",
+    "explanation": "A function lets you give a repeated or meaningful operation a name. That name becomes part of the vocabulary of your program.\n\nFunctions usually take inputs, do one focused job, and return or produce a result.",
+    "exercises": [
+      "Move repeated code into a small function.",
+      "Add a parameter so the function can handle a second input."
+    ],
+    "related": ["variables", "imports"],
+    "reference": "content/reference/concepts/functions.md"
+  },
+  {
+    "id": "arrays-and-lists",
+    "name": "Arrays and Lists",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\[[^\\]]*,[^\\]]*\\]|\\.push\\(|\\.append\\(", "flags": "m" },
+    "summary": "An array or list stores multiple values in order.",
+    "explanation": "Lists and arrays are used when one value is not enough: names, scores, files, tasks, rows from a database, and many other collections.\n\nThe order matters. Each item has a position, and loops often process one item at a time.",
+    "exercises": [
+      "Add one item to the list and read it back.",
+      "Loop over the list and transform each item."
+    ],
+    "related": ["loops", "objects-and-dictionaries"],
+    "reference": "content/reference/concepts/arrays-and-lists.md"
+  },
+  {
+    "id": "objects-and-dictionaries",
+    "name": "Objects and Dictionaries",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\{\\s*['\\\"]?[A-Za-z_$][\\w$]*['\\\"]?\\s*:", "flags": "m" },
+    "summary": "Objects and dictionaries group named values together.",
+    "explanation": "Objects and dictionaries represent things with properties: a user has a name, an email, and a role; a task has a title, a status, and a due date.\n\nThey are useful when values belong together and should move through the program as one unit.",
+    "exercises": [
+      "Add one new property to the object.",
+      "Read a property and use it in a message."
+    ],
+    "related": ["variables", "arrays-and-lists"],
+    "reference": "content/reference/concepts/objects-and-dictionaries.md"
+  },
+  {
+    "id": "imports",
+    "name": "Imports",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s*import\\s+|(^|\\n)\\s*from\\s+.+\\s+import\\s+|require\\(", "flags": "m" },
+    "summary": "An import brings code from another module into the current file.",
+    "explanation": "Imports let programs be split into files and reusable modules. Instead of writing everything in one place, you use existing code by naming where it comes from.\n\nA useful habit is to ask whether an import comes from your project, the language standard library, or an external package.",
+    "exercises": [
+      "Find where an imported name is defined.",
+      "Move a small helper into a separate file and import it."
+    ],
+    "related": ["functions", "classes"],
+    "reference": "content/reference/concepts/imports.md"
+  },
+  {
+    "id": "classes",
+    "name": "Classes",
+    "level": "intermediate",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s*class\\s+[A-Za-z_$][\\w$]*", "flags": "m" },
+    "summary": "A class defines a reusable shape for objects with data and behavior.",
+    "explanation": "Classes are used when a program needs many related objects that share the same capabilities. A class describes what each object knows and what it can do.\n\nClasses are not required for every problem. They are useful when they make relationships in the program clearer.",
+    "exercises": [
+      "Create one instance of the class.",
+      "Add a method that uses data stored on the object."
+    ],
+    "related": ["objects-and-dictionaries", "functions"],
+    "reference": "content/reference/concepts/classes.md"
+  },
+  {
+    "id": "async-await",
+    "name": "Async and Await",
+    "level": "intermediate",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\basync\\b|\\bawait\\b", "flags": "m" },
+    "summary": "Async code lets a program wait for slow work without blocking everything else.",
+    "explanation": "Some operations take time: reading files, calling APIs, querying databases, or waiting for user input. Async code describes work that completes later.\n\nAwait marks the point where the current function needs the result before it can continue.",
+    "exercises": [
+      "Identify what operation is being awaited.",
+      "Add error handling around an awaited operation."
+    ],
+    "related": ["functions", "error-handling"],
+    "reference": "content/reference/concepts/async-await.md"
+  },
+  {
+    "id": "error-handling",
+    "name": "Error Handling",
+    "level": "intermediate",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s*try\\s*:|(^|\\n)\\s*try\\s*\\{|\\bcatch\\s*\\(", "flags": "m" },
+    "summary": "Error handling describes what the program should do when something goes wrong.",
+    "explanation": "Real programs deal with missing files, invalid input, network failures, permissions, and unexpected states. Error handling keeps those problems from turning into unclear crashes.\n\nGood error handling is specific: recover when you can, explain when you cannot.",
+    "exercises": [
+      "Trigger the error path deliberately.",
+      "Replace a vague error message with one that names the failed action."
+    ],
+    "related": ["conditionals", "async-await"],
+    "reference": "content/reference/concepts/error-handling.md"
+  },
+  {
+    "id": "tests",
+    "name": "Tests",
+    "level": "engineering",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s*(it|test)\\s*\\(|(^|\\n)\\s*def\\s+test_[A-Za-z_]\\w*", "flags": "m" },
+    "summary": "A test is executable evidence that code behaves a certain way.",
+    "explanation": "Tests are code that checks other code. They protect important behavior from accidental changes and make design decisions easier to discuss.\n\nA useful test names the behavior, sets up a clear example, runs the code, and checks the result.",
+    "exercises": [
+      "Write one test for the simplest successful case.",
+      "Add one test for invalid or unusual input."
+    ],
+    "related": ["functions", "error-handling"],
+    "reference": "content/reference/concepts/tests.md"
+  },
+  {
+    "id": "parameters",
+    "name": "Parameters",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s*def\\s+[A-Za-z_]\\w*\\s*\\([^)]*[A-Za-z_]\\w*[^)]*\\)|(^|\\n)\\s*function\\s+[A-Za-z_$][\\w$]*\\s*\\([^)]*[A-Za-z_$][\\w$]*[^)]*\\)", "flags": "m" },
+    "summary": "A parameter is a named input a function receives.",
+    "explanation": "Parameters let one function work with different values. The parameter name belongs to the function definition; each call can pass a different argument into that name.\n\nGood parameter names describe what the function needs, not where the value came from.",
+    "exercises": [
+      "Add a parameter to a function and use it inside the body.",
+      "Call the same function twice with different argument values."
+    ],
+    "related": ["functions", "variables"],
+    "reference": "content/reference/concepts/parameters.md"
+  },
+  {
+    "id": "return-values",
+    "name": "Return Values",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s*return\\s+.+", "flags": "m" },
+    "summary": "A return value is the result a function gives back to its caller.",
+    "explanation": "Returning a value lets a function produce data without deciding what happens next. The caller can store the result, pass it to another function, print it, or test it.\n\nA return statement is different from printing: printing shows something to a person; returning gives something back to the program.",
+    "exercises": [
+      "Change a function that prints a result so it returns the result instead.",
+      "Store a returned value in a variable and use it on the next line."
+    ],
+    "related": ["functions", "parameters"],
+    "reference": "content/reference/concepts/return-values.md"
+  },
+  {
+    "id": "booleans",
+    "name": "Booleans",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\b(True|False|true|false)\\b", "flags": "m" },
+    "summary": "A boolean is a value that is either true or false.",
+    "explanation": "Booleans are how programs represent yes-or-no facts: a user is signed in, a file exists, a form is valid, or a task is complete.\n\nConditionals often depend on boolean values or expressions that produce boolean results.",
+    "exercises": [
+      "Store a true-or-false fact in a variable with a clear name.",
+      "Use that boolean in an if statement."
+    ],
+    "related": ["conditionals", "comparison-operators"],
+    "reference": "content/reference/concepts/booleans.md"
+  },
+  {
+    "id": "comparison-operators",
+    "name": "Comparison Operators",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(===|!==|==|!=|>=|<=|>|<)", "flags": "m" },
+    "summary": "Comparison operators produce true-or-false answers by comparing values.",
+    "explanation": "Comparisons ask questions such as whether two values are equal, whether one number is larger, or whether a value has changed.\n\nThe result of a comparison is a boolean, which makes comparisons a common part of conditionals and loops.",
+    "exercises": [
+      "Write a comparison and store its result in a variable.",
+      "Use a comparison inside an if statement."
+    ],
+    "related": ["booleans", "conditionals"],
+    "reference": "content/reference/concepts/comparison-operators.md"
+  },
+  {
+    "id": "data-types",
+    "name": "Data Types",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\b(type|typeof|Number|String|Boolean|list|dict|Array)\\b", "flags": "m" },
+    "summary": "A data type describes what kind of value a program is working with.",
+    "explanation": "Types help you understand what operations make sense. You can add numbers, join strings, loop through lists, and look up values in dictionaries or objects.\n\nWhen code behaves unexpectedly, asking what type each value has is often the fastest way to find the problem.",
+    "exercises": [
+      "Inspect the type of one value in your code.",
+      "Change a value from one type to another and observe what operations still work."
+    ],
+    "related": ["strings", "arrays-and-lists"],
+    "reference": "content/reference/concepts/data-types.md"
+  },
+  {
+    "id": "expressions",
+    "name": "Expressions",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "=\\s*[^\\n]*(\\+|-|\\*|/|%)[^\\n]*", "flags": "m" },
+    "summary": "An expression is code that produces a value.",
+    "explanation": "Expressions are the value-producing parts of a program. A number, a string, a comparison, a calculation, and a function call can all be expressions.\n\nLearning to spot expressions helps you understand what value each line is building or passing along.",
+    "exercises": [
+      "Find one expression and say what value it produces.",
+      "Move a complex expression into a clearly named variable."
+    ],
+    "related": ["variables", "return-values"],
+    "reference": "content/reference/concepts/expressions.md"
+  },
+  {
+    "id": "scope",
+    "name": "Scope",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s+(let|const|var)?\\s*[A-Za-z_$][\\w$]*\\s*=|(^|\\n)\\s+return\\s+", "flags": "m" },
+    "summary": "Scope is the part of a program where a name can be used.",
+    "explanation": "A variable name is not automatically available everywhere. Scope describes where that name exists and which lines can refer to it.\n\nFunctions, blocks, modules, and files can all create boundaries that affect which names are visible.",
+    "exercises": [
+      "Move a variable inside a function and see where it can still be used.",
+      "Rename a local variable so it does not conflict with a wider name."
+    ],
+    "related": ["variables", "functions"],
+    "reference": "content/reference/concepts/scope.md"
+  },
+  {
+    "id": "modules",
+    "name": "Modules",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s*(export\\s+|module\\.exports|import\\s+|from\\s+.+\\s+import\\s+|require\\()", "flags": "m" },
+    "summary": "A module is a file or package that groups reusable code.",
+    "explanation": "Modules let programs grow beyond one file. A module can define functions, classes, constants, or setup code and make those pieces available elsewhere through imports or exports.\n\nThinking in modules helps you decide where code belongs.",
+    "exercises": [
+      "Move one helper function into a separate file.",
+      "Import that helper where it is needed."
+    ],
+    "related": ["imports", "functions"],
+    "reference": "content/reference/concepts/modules.md"
+  },
+  {
+    "id": "comments",
+    "name": "Comments",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "(^|\\n)\\s*(#|//)|/\\*", "flags": "m" },
+    "summary": "A comment is text for readers that the program does not execute.",
+    "explanation": "Comments explain intent, tradeoffs, warnings, or context that code alone does not make obvious. They are ignored by the language runtime.\n\nGood comments explain why something exists. They should not repeat what clear code already says.",
+    "exercises": [
+      "Add one comment that explains why a decision was made.",
+      "Remove a comment that only repeats obvious code."
+    ],
+    "related": ["debugging", "functions"],
+    "reference": "content/reference/concepts/comments.md"
+  },
+  {
+    "id": "print-output",
+    "name": "Print Output",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\b(print|console\\.log)\\s*\\(", "flags": "m" },
+    "summary": "Printing output shows a value or message while a program runs.",
+    "explanation": "Output is how many beginner programs first communicate with the person running them. Printing is also useful for quick inspection while learning.\n\nPrinting is not the same as returning a value. Printed text goes to the terminal or console; returned values go back to the calling code.",
+    "exercises": [
+      "Print a variable before and after it changes.",
+      "Replace one print used for calculation with a return value."
+    ],
+    "related": ["variables", "return-values"],
+    "reference": "content/reference/concepts/print-output.md"
+  },
+  {
+    "id": "input",
+    "name": "Input",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\b(input|prompt|readline|process\\.argv)\\b", "flags": "m" },
+    "summary": "Input is data a program receives from a person, file, argument, or another program.",
+    "explanation": "Input makes a program respond to something outside itself. That input might be typed by a person, passed on the command line, read from a file, or received from another process.\n\nTreat input as untrusted until the program checks that it has the shape and type it expects.",
+    "exercises": [
+      "Ask for one value and store it in a variable.",
+      "Validate that the input is not empty before using it."
+    ],
+    "related": ["conditionals", "data-types"],
+    "reference": "content/reference/concepts/input.md"
+  },
+  {
+    "id": "files",
+    "name": "Files",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\b(open|read_text|write_text|readFile|writeFile|createReadStream)\\b", "flags": "m" },
+    "summary": "Files let programs read and write data that persists after the program exits.",
+    "explanation": "A file is data stored by the operating system. Programs use files for configuration, logs, documents, datasets, caches, and many other durable values.\n\nFile code should handle missing paths, permissions, and unexpected contents.",
+    "exercises": [
+      "Read a small text file and print its contents.",
+      "Add error handling for a missing file."
+    ],
+    "related": ["error-handling", "input"],
+    "reference": "content/reference/concepts/files.md"
+  },
+  {
+    "id": "debugging",
+    "name": "Debugging",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\b(debugger|breakpoint|pdb|console\\.log|print)\\b", "flags": "m" },
+    "summary": "Debugging is the process of finding out why code behaves differently than expected.",
+    "explanation": "Debugging is not guessing. It is a loop: observe what happened, form a small hypothesis, inspect the program state, and change one thing at a time.\n\nPrint statements, breakpoints, tests, and error messages are tools for making program behavior visible.",
+    "exercises": [
+      "Print the value that looks suspicious.",
+      "Set a breakpoint or add one small observation before changing code."
+    ],
+    "related": ["print-output", "tests"],
+    "reference": "content/reference/concepts/debugging.md"
+  },
+  {
+    "id": "terminal",
+    "name": "Terminal",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\b(process\\.argv|__name__|if\\s+__name__\\s*==|#!/usr/bin/env)\\b", "flags": "m" },
+    "summary": "The terminal runs commands and shows text output from programs.",
+    "explanation": "A terminal is a text interface to your computer. Developers use it to run programs, install tools, inspect files, start servers, and automate repeatable work.\n\nLearning the terminal matters because many professional workflows happen there, even when you write code in an editor.",
+    "exercises": [
+      "Run your program from the terminal.",
+      "Pass one command-line argument and read it in your program."
+    ],
+    "related": ["input", "print-output"],
+    "reference": "content/reference/concepts/terminal.md"
+  },
+  {
+    "id": "packages",
+    "name": "Packages",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\b(package\\.json|pip|npm|requirements\\.txt|pyproject\\.toml|node_modules)\\b", "flags": "m" },
+    "summary": "A package is reusable code distributed for other programs to install or import.",
+    "explanation": "Packages let projects build on existing work instead of rewriting everything. They can provide libraries, command-line tools, type definitions, language servers, or frameworks.\n\nPackages are useful, but they are also dependencies. Each one adds versioning, security, and maintenance concerns.",
+    "exercises": [
+      "Find where this project lists its packages.",
+      "Identify whether an import comes from your code, the standard library, or a package."
+    ],
+    "related": ["imports", "modules"],
+    "reference": "content/reference/concepts/packages.md"
+  },
+  {
+    "id": "environment-variables",
+    "name": "Environment Variables",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\b(os\\.environ|process\\.env|getenv)\\b", "flags": "m" },
+    "summary": "Environment variables are named values provided to a program by the system running it.",
+    "explanation": "Environment variables are often used for configuration that changes between machines: paths, modes, ports, feature flags, and secrets.\n\nThey keep configuration outside the source code, but the program still needs clear defaults and error messages when required values are missing.",
+    "exercises": [
+      "Read one environment variable and print whether it exists.",
+      "Add a clear fallback when an optional environment variable is missing."
+    ],
+    "related": ["terminal", "input"],
+    "reference": "content/reference/concepts/environment-variables.md"
+  },
+  {
+    "id": "string-formatting",
+    "name": "String Formatting",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "f['\\\"][^'\\\"]*\\{|`[^`]*\\$\\{|\\.format\\(|%\\s*[sdif]", "flags": "m" },
+    "summary": "String formatting builds text by combining fixed parts with values computed at run time.",
+    "explanation": "A program rarely prints the exact same message twice. Most real output mixes a sentence template with values like a user name, a file path, or a count.\n\nFormatted strings let you write the sentence once and let the language fill in the values. Template literals in JavaScript and f-strings in Python are the most common form.",
+    "exercises": [
+      "Combine a name variable and a greeting into one formatted string.",
+      "Replace a chain of string additions with a template literal or f-string."
+    ],
+    "related": ["strings", "variables", "expressions"],
+    "reference": "content/reference/concepts/string-formatting.md"
+  },
+  {
+    "id": "logical-operators",
+    "name": "Logical Operators",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "&&|\\|\\||(^|[^\\w])!\\s*\\w|\\?\\?|\\band\\b|\\bor\\b|\\bnot\\b", "flags": "m" },
+    "summary": "Logical operators combine or flip true-or-false values.",
+    "explanation": "Programs often need to check more than one fact at the same time: a user is signed in and has permission, a value is present or a default should apply, a cache is stale and the network is reachable.\n\nLogical operators express those combinations. `and` / `&&` require both sides. `or` / `||` accept either side. `not` / `!` flips a boolean. JavaScript also uses `??` to choose a value when the first is `null` or `undefined`.",
+    "exercises": [
+      "Combine two boolean variables with `and` or `&&` inside an if statement.",
+      "Use `or` / `||` to provide a default when a value is missing."
+    ],
+    "related": ["booleans", "comparison-operators", "conditionals"],
+    "reference": "content/reference/concepts/logical-operators.md"
+  },
+  {
+    "id": "null-values",
+    "name": "Null and Undefined",
+    "level": "beginner",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\b(None|null|undefined)\\b", "flags": "m" },
+    "summary": "A null value represents the deliberate absence of a value.",
+    "explanation": "Not every variable always has a useful value. `None` in Python, and `null` or `undefined` in JavaScript, mark places where the program knows a value is missing.\n\nBecause null values are valid but empty, most bugs in this area come from treating them as if they were the real value. Always decide: is this variable allowed to be null, and what should the code do when it is?",
+    "exercises": [
+      "Check a variable for `None`, `null`, or `undefined` before using it.",
+      "Replace a default of empty string or zero with an explicit null to make the missing state obvious."
+    ],
+    "related": ["variables", "conditionals", "logical-operators"],
+    "reference": "content/reference/concepts/null-values.md"
+  },
+  {
+    "id": "regular-expressions",
+    "name": "Regular Expressions",
+    "level": "intermediate",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\bre\\.(?:compile|match|search|findall|sub|split|fullmatch)\\b|\\bnew\\s+RegExp\\b|\\.(?:match|replace|search|split)\\s*\\(\\s*/|^\\s*import\\s+re\\b", "flags": "m" },
+    "summary": "A regular expression describes a pattern that strings can be tested against.",
+    "explanation": "Regular expressions (or \"regex\") are a mini-language for describing text patterns. Programs use them to validate input, extract fields from log lines, replace substrings, and split text on flexible boundaries.\n\nA regex trades readability for power. A short pattern can do a lot of work, but a dense pattern is also easy to get wrong. Name the intent in a comment or variable, test against real samples, and prefer anchored patterns (`^` and `$`) when you can.",
+    "exercises": [
+      "Write a regex that accepts or rejects an input format you actually use (email, date, ID).",
+      "Use a named capture group to extract one field from a log line."
+    ],
+    "related": ["strings", "string-formatting", "files"],
+    "reference": "content/reference/concepts/regular-expressions.md"
+  },
+  {
+    "id": "databases",
+    "name": "Databases",
+    "level": "intermediate",
+    "languages": ["python", "javascript", "typescript"],
+    "detection": { "kind": "regex", "pattern": "\\b(?:sqlite3|better-sqlite3|psycopg2|psycopg|pymongo|sqlalchemy|asyncpg|aiosqlite|mongoose|mongodb|mysql2|typeorm|sequelize|knex|ioredis|drizzle-orm)\\b|@prisma\\/client|^\\s*(?:import|from)\\s+(?:sqlite3|psycopg2|psycopg|pymongo|sqlalchemy|asyncpg|aiosqlite|redis)\\b|\\.(?:execute|executemany|prepare|query|run|exec)\\s*\\(\\s*r?[\"'][^\"'\\n]*\\b(?:SELECT|INSERT|UPDATE|DELETE|CREATE\\s+TABLE)\\b[^\"'\\n]*[\"']|\\bsql\\s*`[^`\\n]*\\b(?:SELECT|INSERT|UPDATE|DELETE|CREATE\\s+TABLE)\\b[^`\\n]*`", "flags": "m" },
+    "summary": "A database stores structured data so programs can reload, query, and share it reliably.",
+    "explanation": "Databases are how programs keep data past a single run, share it across users, and query it faster than scanning files. Most projects eventually need one, even if it is a tiny SQLite file on the same machine.\n\nThe important skill is not memorizing one library. It is naming the trade-offs: what is the schema, which queries must be fast, who can write at the same time, and how will the schema change over time without breaking older code.",
+    "exercises": [
+      "Create a SQLite database with one table and write the SQL that inserts, reads, and updates a row.",
+      "Design an index for the one query you run most often, and explain in a sentence why it helps."
+    ],
+    "related": ["files", "error-handling", "async-await"],
+    "reference": "content/reference/concepts/databases.md"
+  }
+]
